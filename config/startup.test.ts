@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadProjectAuth } from '@protobase/cli/auth'
 import { configExports, createAdmin } from '@protobase/server'
+import { createDb } from '../db/kysely'
 import * as config from './index'
 import { roles } from './roles'
 
@@ -31,7 +32,8 @@ describe('the app', () => {
         ...(userMenu && { userMenu }),
         bottomBars,
         subscriptions,
-        db: {} as never,
+        // A pool connects on its first query, which building the API never makes.
+        db: createDb(1),
         // With MCP on, the authenticator also verifies the MCP endpoint's tokens (`forAudience`).
         authenticate: Object.assign(noRequests, { forAudience: () => noRequests }),
         auth,
