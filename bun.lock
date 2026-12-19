@@ -13,12 +13,12 @@
         "react": "^19.3.0",
       },
       "devDependencies": {
-        "@protobase/cli": "0.119.6",
-        "@protobase/config": "0.119.6",
-        "@protobase/layout": "0.119.6",
-        "@protobase/schema": "0.119.6",
-        "@protobase/server": "0.119.6",
-        "@protobase/ui": "0.119.6",
+        "@protobase/cli": "0.130.1",
+        "@protobase/config": "0.130.1",
+        "@protobase/layout": "0.130.1",
+        "@protobase/schema": "0.130.1",
+        "@protobase/server": "0.130.1",
+        "@protobase/ui": "0.130.1",
         "@types/node": "^22.20.5",
         "@types/pg": "^8.23.1",
         "@types/react": "^19.3.0",
@@ -274,25 +274,25 @@
 
     "@pgsql/types": ["@pgsql/types@18.0.0", "", {}, "sha512-jtAY4JU7jdVYZ/Vv3zlZqVP+FRWZokyCLKPPCnAApiaJAElpyyiMC3HRiquBu29kSrVs+rkqZD50SUIb/zyEGw=="],
 
-    "@protobase/cli": ["@protobase/cli@0.119.6", "", { "dependencies": { "@better-auth/core": "^1.7.12", "@hono/node-server": "^2.1.3", "@protobase/config": "0.119.6", "@protobase/layout": "0.119.6", "@protobase/query": "0.119.6", "@protobase/schema": "0.119.6", "@protobase/server": "0.119.6", "@protobase/ui": "0.119.6", "@protobase/workflows": "0.119.6", "@react-email/render": "^2.1.0", "@scalar/hono-api-reference": "^0.12.10", "@sentry/vite-plugin": "^11.10.0", "@tailwindcss/vite": "^4.3.3", "@vitejs/plugin-react": "^6.1.2", "aip-parsers": "^1.0.0", "better-auth": "^1.7.12", "commander": "^15.0.0", "diff": "^9.0.0", "hono": "^4.13.13", "jose": "^6.2.12", "kysely": "^0.29.6", "lightningcss": "^1.33.0", "pg": "^8.23.1", "postcss": "^8.5.29", "postgres": "^3.4.9", "react": "^19.3.0", "rolldown": "~1.2.11", "semver": "^7.8.5", "ts-morph": "^28.0.0", "vite": "^8.3.3", "ws": "^8.22.0", "zod": "^4.6.5" }, "bin": { "protobase": "bin/protobase.mjs" } }, "sha512-+diIbBUigX2eEtAq1XfiIlpe4B+X9CzYfypxvnq2Hw7NzlTBp+GFPzubYZvu8TiqZ07BbBIoa9DFkR3JjDE1eA=="],
+    "@protobase/cli": ["@protobase/cli@0.130.1", "", { "dependencies": { "@better-auth/core": "^1.7.12", "@hono/node-server": "^2.1.3", "@protobase/config": "0.130.1", "@protobase/layout": "0.130.1", "@protobase/query": "0.130.1", "@protobase/schema": "0.130.1", "@protobase/server": "0.130.1", "@protobase/ui": "0.130.1", "@protobase/workflows": "0.130.1", "@react-email/render": "^2.1.0", "@scalar/hono-api-reference": "^0.12.10", "@sentry/vite-plugin": "^11.10.0", "@tailwindcss/vite": "^4.3.3", "@vitejs/plugin-react": "^6.1.2", "aip-parsers": "^1.0.0", "better-auth": "^1.7.12", "commander": "^15.0.0", "diff": "^9.0.0", "hono": "^4.13.13", "jose": "^6.2.12", "kysely": "^0.29.6", "lightningcss": "^1.33.0", "pg": "^8.23.1", "postcss": "^8.5.29", "postgres": "^3.4.9", "react": "^19.3.0", "rolldown": "~1.2.11", "semver": "^7.8.5", "squawk-cli": "^2.73.0", "ts-morph": "^28.0.0", "vite": "^8.3.3", "ws": "^8.22.0", "zod": "^4.6.5" }, "bin": { "protobase": "bin/protobase.mjs" } }, "sha512-dZlzSNQz9ForspUla35gFw7f2I4DSldKCbR0v7fqwezyBq+NHLFd2oPDU//A8dlzuoQNAGzUVD9yZRBht60Alg=="],
 
-    "@protobase/client": ["@protobase/client@0.119.6", "", { "dependencies": { "@better-auth/passkey": "^1.7.12", "@protobase/layout": "0.119.6", "@protobase/schema": "0.119.6", "@simplewebauthn/browser": "^13.3.0", "better-auth": "^1.7.12" } }, "sha512-tiTnMm3vB+Fx46/ObTEhu46lp00YmIJ2fu0401G9Egz9DkdyFa7SKYczqXSIAu2T91dnGm8FJP/CG/4NBMl8Fw=="],
+    "@protobase/client": ["@protobase/client@0.130.1", "", { "dependencies": { "@better-auth/passkey": "^1.7.12", "@protobase/layout": "0.130.1", "@protobase/schema": "0.130.1", "@simplewebauthn/browser": "^13.3.0", "better-auth": "^1.7.12" } }, "sha512-GopA9LVIljBSrtF4W9QXm+gkI7wtA3RHXRzb/LQh4wgtteqMIJ8/+rUCTj7wjkdEhL8LooJeyDPIRH0SFbm4LA=="],
 
-    "@protobase/config": ["@protobase/config@0.119.6", "", { "peerDependencies": { "@protobase/server": "0.119.6" } }, "sha512-t918hgS2MUbj8UkWDisXgQKzz9h3SYucq/yNKG5KIw0ltZ9e+2DfDOxhXJ4Tk34iGrxeSyNgr7DRlOQiXoUZeA=="],
+    "@protobase/config": ["@protobase/config@0.130.1", "", { "peerDependencies": { "@protobase/server": "0.130.1" } }, "sha512-01A87PKty3WPd/uPRg1xz5MDaLrGcViHEauvLAQ0dFYOXUTAW+issoQA/3mZXTUkvParXELRDmyw4ekjp0ZrFA=="],
 
-    "@protobase/layout": ["@protobase/layout@0.119.6", "", { "dependencies": { "@protobase/schema": "0.119.6", "aip-parsers": "^1.0.0", "fastest-levenshtein": "^1.0.16", "intl-messageformat": "^12.1.4" } }, "sha512-c5cY4U20+FrDcG24B0f1U8zYKpAN18EUE/0hAdrM3h9xbVAXEOab96Fy/tc93yLMg6dC7JLOaTgy138y3jKRrg=="],
+    "@protobase/layout": ["@protobase/layout@0.130.1", "", { "dependencies": { "@protobase/schema": "0.130.1", "aip-parsers": "^1.0.0", "fastest-levenshtein": "^1.0.16", "intl-messageformat": "^12.1.4" } }, "sha512-xf7bvzk7tEHbyzLEQEcuYHJ++68v+FV12FejvyIJZCzu6dBqTH5pltl8g5utxILEyDeShIJBns2j3/ofHuHKrw=="],
 
-    "@protobase/query": ["@protobase/query@0.119.6", "", { "dependencies": { "@protobase/schema": "0.119.6", "kysely": "^0.29.6" } }, "sha512-zG7EGNIqrsttxced233dqQw6C2x5zfYjys42x5yg/rNWRnvU+Kj+mIhUnK74andsbcUjwkul1nEcCsR8H17Tuw=="],
+    "@protobase/query": ["@protobase/query@0.130.1", "", { "dependencies": { "@protobase/schema": "0.130.1", "kysely": "^0.29.6" } }, "sha512-Y7+foLBZXOX2Z0IP3G8xsGeRjVot1iB/cSdRFQmj+VQYr8jDcW0IgruzhqRiEv5WB116fSvMTev6LinQz927Cw=="],
 
-    "@protobase/schema": ["@protobase/schema@0.119.6", "", { "dependencies": { "aip-parsers": "^1.0.0", "eventsource-parser": "^4.1.3", "semver": "^7.8.5", "zod": "^4.6.5" } }, "sha512-g2LO2Yy3Hn7zVX7LdQxCRWH/yMA5UZebppcHKeV0DABX1Zw4YcVb+1OWWNKuVVbIv7P2DqgGGzpElQoUGWXXmA=="],
+    "@protobase/schema": ["@protobase/schema@0.130.1", "", { "dependencies": { "aip-parsers": "^1.0.0", "eventsource-parser": "^4.1.3", "kysely": "^0.29.6", "semver": "^7.8.5", "zod": "^4.6.5" } }, "sha512-V0GYmdyv5h0/j4KzZFsXXWqFRBFgL4CPI/vIR82jIbiL5tsAp1rRDg00HDnCJUjXbLEsqL8C9vB9VXO/Fjp4iw=="],
 
-    "@protobase/server": ["@protobase/server@0.119.6", "", { "dependencies": { "@better-auth/cimd": "^1.7.12", "@better-auth/core": "^1.7.12", "@better-auth/mcp": "^1.7.12", "@better-auth/oauth-provider": "^1.7.12", "@better-auth/passkey": "^1.7.12", "@better-auth/sso": "^1.7.12", "@livekit/protocol": "1.53.1", "@modelcontextprotocol/server": "^2.3.1", "@protobase/layout": "0.119.6", "@protobase/query": "0.119.6", "@protobase/schema": "0.119.6", "@protobase/workflow-plugins": "0.119.6", "@protobase/workflows": "0.119.6", "@react-email/render": "^2.1.0", "@react-pdf/primitives": "^4.4.0", "@react-pdf/renderer": "^4.9.0", "@scalar/hono-api-reference": "^0.12.10", "@sentry/core": "^11.7.0", "@simplewebauthn/server": "^13.3.1", "altcha-lib": "^2.6.0", "bcryptjs": "^3.0.3", "better-auth": "^1.7.12", "better-call": "1.4.4", "cron-parser": "^5.10.1", "file-type": "^22.1.1", "hono": "^4.13.13", "image-size": "^2.0.4", "intl-messageformat": "^12.1.4", "jose": "^6.2.12", "kysely": "^0.29.6", "libpg-query": "^18.2.2", "nodemailer": "^10.0.16", "pg-boss": "12.37.1", "react": "^19.3.0", "react-dom": "^19.3.0", "react-email": "^6.11.1", "semver": "^7.8.5", "thumbhash": "^0.1.1", "zod": "^4.6.5" }, "peerDependencies": { "sharp": "^0.35.5" }, "optionalPeers": ["sharp"] }, "sha512-qr66IzGklSF+6etRqGOUv2RIbdgwJ+ozxDqEil6MrRdtnO4eoeRRrH8gzCWNIzjDJlQNN4atZOT8lhYMw5Y7Mg=="],
+    "@protobase/server": ["@protobase/server@0.130.1", "", { "dependencies": { "@better-auth/cimd": "^1.7.12", "@better-auth/core": "^1.7.12", "@better-auth/mcp": "^1.7.12", "@better-auth/oauth-provider": "^1.7.12", "@better-auth/passkey": "^1.7.12", "@better-auth/sso": "^1.7.12", "@livekit/protocol": "1.53.1", "@modelcontextprotocol/server": "^2.3.1", "@protobase/layout": "0.130.1", "@protobase/query": "0.130.1", "@protobase/schema": "0.130.1", "@protobase/workflow-plugins": "0.130.1", "@protobase/workflows": "0.130.1", "@react-email/render": "^2.1.0", "@react-pdf/primitives": "^4.4.0", "@react-pdf/renderer": "^4.9.0", "@scalar/hono-api-reference": "^0.12.10", "@sentry/core": "^11.7.0", "@simplewebauthn/server": "^13.3.1", "altcha-lib": "^2.6.0", "bcryptjs": "^3.0.3", "better-auth": "^1.7.12", "better-call": "1.4.4", "cron-parser": "^5.10.1", "file-type": "^22.1.1", "hono": "^4.13.13", "image-size": "^2.0.4", "intl-messageformat": "^12.1.4", "jose": "^6.2.12", "kysely": "^0.29.6", "libpg-query": "^18.2.2", "nodemailer": "^10.0.16", "pg-boss": "12.37.1", "react": "^19.3.0", "react-dom": "^19.3.0", "react-email": "^6.11.1", "semver": "^7.8.5", "thumbhash": "^0.1.1", "zod": "^4.6.5" }, "peerDependencies": { "sharp": "^0.35.5" }, "optionalPeers": ["sharp"] }, "sha512-dshD17mPNEzdvGbUyKGmUhpJLWLGUhc2EjDCX7rqvWNYuE9c9FTFeeCMQJxZJI8AiC+ZUxQkubE4q37/zp54eQ=="],
 
-    "@protobase/ui": ["@protobase/ui@0.119.6", "", { "dependencies": { "@dnd-kit/core": "^6.3.1", "@dnd-kit/sortable": "^10.0.0", "@protobase/client": "0.119.6", "@protobase/layout": "0.119.6", "@protobase/schema": "0.119.6", "@protobase/workflows": "0.119.6", "@sentry/browser": "^11.7.0", "@tanstack/react-query": "^5.104.1", "@tanstack/react-table": "^9.2.6", "@xyflow/react": "^12.12.1", "altcha-lib": "^2.6.0", "dompurify": "^3.4.17", "elkjs": "0.12.1", "fflate": "^0.8.3", "intl-messageformat": "^12.1.4", "lucide-react": "^1.52.0", "maplibre-gl": "^6.14.0", "marked": "^18.1.1", "papaparse": "^5.7.0", "pmtiles": "^4.5.0", "react": "^19.3.0", "react-dom": "^19.3.0", "react-map-gl": "^8.1.3", "recharts": "^3.10.1", "tailwindcss": "^4.3.3", "thumbhash": "^0.1.1", "uqr": "^0.1.3" } }, "sha512-7DbEox7iHimqOcGD5kU1GdtKR70FUsewXUGOfKEreddCWh1i/oMMn2E53OpFjfoP3WwQVB1ZVzLnaBJEHqDqkQ=="],
+    "@protobase/ui": ["@protobase/ui@0.130.1", "", { "dependencies": { "@dnd-kit/core": "^6.3.1", "@dnd-kit/sortable": "^10.0.0", "@protobase/client": "0.130.1", "@protobase/layout": "0.130.1", "@protobase/schema": "0.130.1", "@protobase/workflows": "0.130.1", "@sentry/browser": "^11.7.0", "@tanstack/react-query": "^5.104.1", "@tanstack/react-table": "^9.2.6", "@xyflow/react": "^12.12.1", "altcha-lib": "^2.6.0", "dompurify": "^3.4.17", "elkjs": "0.12.1", "fflate": "^0.8.3", "intl-messageformat": "^12.1.4", "lucide-react": "^1.52.0", "maplibre-gl": "^6.14.0", "marked": "^18.1.1", "papaparse": "^5.7.0", "pmtiles": "^4.5.0", "react": "^19.3.0", "react-dom": "^19.3.0", "react-map-gl": "^8.1.3", "recharts": "^3.10.1", "tailwindcss": "^4.3.3", "thumbhash": "^0.1.1", "uqr": "^0.1.3" } }, "sha512-nzPYU3D0WQIltrZyF1sBA6BdyrVDvjfnQn8gD3isDGp7MTp7md9xXNX0jW84zmRnJ+SO0onLNqVmSBQgONOC4A=="],
 
-    "@protobase/workflow-plugins": ["@protobase/workflow-plugins@0.119.6", "", { "dependencies": { "@protobase/workflows": "0.119.6", "postal-mime": "^4.2.0" } }, "sha512-B3apqxVHtieokgdaDx8gOmmSzxifayV6tHlxmHPWX6AZbv1MLHUIe9+WdqzaoQ7TUaDp+xC7rsShz4hGcKugrQ=="],
+    "@protobase/workflow-plugins": ["@protobase/workflow-plugins@0.130.1", "", { "dependencies": { "@protobase/workflows": "0.130.1", "postal-mime": "^4.2.0" } }, "sha512-BiPSJHnuLKw9BQD3xN2k77rqpnFQ4ZjvKWf5QA+yJriSw9HY/vArM4v1c1/QGqLG499hPuXokeD7UUui51tF0Q=="],
 
-    "@protobase/workflows": ["@protobase/workflows@0.119.6", "", { "dependencies": { "ajv": "^8.20.0", "jsonata": "^2.2.2" } }, "sha512-o1tnKQhRyYL+Ty5A6cnaw/2ovFfFT+ZroLu2fUGGpEG/Os9hm+uKz/k3TyqVfbSYwcTinBPaF08z/q62v9T3iQ=="],
+    "@protobase/workflows": ["@protobase/workflows@0.130.1", "", { "dependencies": { "ajv": "^8.20.0", "jsonata": "^2.2.2" } }, "sha512-rieX1OHT32SFxRSAWnZGt2JLg/OdWvNjIwI7nj4pg56g33vyq00QU5Y/S+i36CmPStHguyspq/aUPtnLxt3T6w=="],
 
     "@react-email/render": ["@react-email/render@2.3.1", "", { "dependencies": { "entities": "^4.5.0", "html-to-text": "^10.0.1", "html5parser": "^3.0.0", "prettier": "^3.5.3" }, "peerDependencies": { "react": "^18.0 || ^19.0 || ^19.0.0-rc", "react-dom": "^18.0 || ^19.0 || ^19.0.0-rc" } }, "sha512-suLxph30AiKy40PPSLQvpZIoQAz5wZ9Vucj+3XlAS1GWWa//TAqysqaa7rorKWNw18I7UxqvjCOj/TFPJeF6nA=="],
 
@@ -397,6 +397,20 @@
     "@simplewebauthn/server": ["@simplewebauthn/server@13.3.3", "", { "dependencies": { "@hexagon/base64": "^1.1.27", "@levischuck/tiny-cbor": "^0.2.2", "@peculiar/asn1-android": "^2.6.0", "@peculiar/asn1-ecc": "^2.6.1", "@peculiar/asn1-rsa": "^2.6.1", "@peculiar/asn1-schema": "^2.6.0", "@peculiar/asn1-x509": "^2.6.1", "@peculiar/x509": "^1.14.3" } }, "sha512-LelX/lcy5cjc15A86i/aNxHhB5eU7dd20QsbP0VLAf9e38+SLlsnqCCyecx3xqfGofhmX05h1J9fKRYWxw+luA=="],
 
     "@socket.io/component-emitter": ["@socket.io/component-emitter@3.1.2", "", {}, "sha512-9BCxFwvbGg/RsZK9tjXd8s4UcwR0MWeFQ1XEKIQVVvAGJyINdrqKMcTRyLoK8Rse1GjzLV9cwjWV1olXRWEXVA=="],
+
+    "@squawk-cli/darwin-arm64": ["@squawk-cli/darwin-arm64@2.75.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-Ffwk/7iQ8fI0cTDmn0t79vDmwzk8ZTMuWnmwlECZbrB78akNdGePdhdGxFhWMfXlzZBuoqKuTZU+XKGZCbstEA=="],
+
+    "@squawk-cli/darwin-x64": ["@squawk-cli/darwin-x64@2.75.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-f+yV3yUMhyFC2ADAGKtHD1OnSmnCbdvef1zZR8S2rTIffBASJZei0l0MW/sP0F/uJWixdFTXyRFzpyKnFKE/iA=="],
+
+    "@squawk-cli/linux-arm64": ["@squawk-cli/linux-arm64@2.75.0", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-v3G7D2Y4xuuKmgqHwTmZWI4upk6LM+UykVTThFBG+L6qOXlj+3iGVH8LSRcMb90G2JzW3Bx6fN7bG8H+Xa1Tfg=="],
+
+    "@squawk-cli/linux-arm64-musl": ["@squawk-cli/linux-arm64-musl@2.75.0", "", { "os": "linux", "cpu": "arm64", "libc": "musl" }, "sha512-DtNMzH/drLYsmUEquyuhjcnzSNvuJAYOFzhwiGz89lAvE9EQxC/RB/IhRa/32zbIKwX/+bRfYg02zAHUtRRT7Q=="],
+
+    "@squawk-cli/linux-x64": ["@squawk-cli/linux-x64@2.75.0", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-R8uvtwJdCYVeP2R+n0VntZAfHgMuVdjVEUZ+SeQErqUuq2hhZxPUQ9tW7JfQkRWgmSCd+5VODHbuqyocs9GGvQ=="],
+
+    "@squawk-cli/linux-x64-musl": ["@squawk-cli/linux-x64-musl@2.75.0", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-E3iZSAh3WklPeolw29ilbfXaLeYtqy7LLf7zYA4ABJNYvBx2Q37DoJWnoJOJ7g/XoEdm2dDd74xCQksTVCTNuQ=="],
+
+    "@squawk-cli/win32-x64": ["@squawk-cli/win32-x64@2.75.0", "", { "os": "win32", "cpu": "x64" }, "sha512-DHsD6J1acGQh6LLEoDpzh8FEgrEIMpUSxetXTTKgif21man7/BcIpOl8D2kao2EsSBZCeLEJkjpTXa8DpUqZ5A=="],
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
@@ -1029,6 +1043,8 @@
     "split-string": ["split-string@3.1.0", "", { "dependencies": { "extend-shallow": "^3.0.0" } }, "sha512-NzNVhJDYpwceVVii8/Hu6DKfD2G+NrQHlS/V/qgv763EYudVwEcMQNxd2lh+0VrUByXN/oJkl5grOhYWvQUYiw=="],
 
     "split2": ["split2@4.2.0", "", {}, "sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg=="],
+
+    "squawk-cli": ["squawk-cli@2.75.0", "", { "optionalDependencies": { "@squawk-cli/darwin-arm64": "2.75.0", "@squawk-cli/darwin-x64": "2.75.0", "@squawk-cli/linux-arm64": "2.75.0", "@squawk-cli/linux-arm64-musl": "2.75.0", "@squawk-cli/linux-x64": "2.75.0", "@squawk-cli/linux-x64-musl": "2.75.0", "@squawk-cli/win32-x64": "2.75.0" }, "bin": { "squawk": "js/bin/squawk" } }, "sha512-pv/FK5NK+QnppN2SOI6Zbr+RLlrLQfOxaQDBj4+sQwxTNiaWSTvtmc8iKSOMzr5KjyzEttlQZz7zAQzAg0xxnA=="],
 
     "std-env": ["std-env@4.3.0", "", {}, "sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag=="],
 
