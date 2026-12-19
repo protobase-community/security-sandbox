@@ -14,9 +14,13 @@ export const arrearsView = view<typeof arrears>('arrears')
   .list((r) => ({ columns: [r.lease_id, r.balance, r.currency, r.open_charges, r.oldest_due_on], sort: [[r.oldest_due_on, 'asc']] }))
   .filters((r, w) => [w.range(r.balance, { histogram: true }), w.range(r.open_charges)])
   .actions((a) => [
-    a.action('remind', {
+    a.flow('remind', {
       label: 'Send reminder',
       icon: 'mail',
-      inputs: (i) => [i.text('note', { label: 'Note', help: 'Added to the mail under what is outstanding.', multiline: true, optional: true })],
+      steps: [
+        { dialog: 'remind' },
+        { call: 'reminder-mail', name: 'mail', body: { lease_id: '{{lease_id}}', note: '{{@form.note}}' } },
+        { go: 'mailto:{{@data.mail.email}}?subject={{@data.mail.subject}}&body={{@data.mail.body}}' },
+      ],
     }),
   ])
