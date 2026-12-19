@@ -1,11 +1,11 @@
 {
   "format": 1,
-  "protobaseVersion": "0.130.1",
+  "protobaseVersion": "0.157.0",
   "endsAt": {
-    "file": "019_auth.sql",
-    "id": "e6fad38c-b8d6-44b4-8375-fb3b24174715"
+    "id": "e11789db-7627-42f7-bd79-ca66650628ca",
+    "after": "e6fad38c-b8d6-44b4-8375-fb3b24174715"
   },
-  "modelHash": "9403fa2fc7e3e145795e9c9a5190520544d93308a84bf318d2d74f8200f22486",
+  "modelHash": "51960acd0d72faf9d7a338af9f935b471fdcf87301812a692f660bf3749ec059",
   "model": {
     "auth": {
       "schema": "auth",
@@ -15,7 +15,7 @@
       "scopedTablesCarryOrganization": true,
       "modules": {
         "auth": {
-          "lastStep": 5,
+          "lastStep": 10,
           "tables": {
             "user": {
               "name": "user",
@@ -54,10 +54,14 @@
                 "user_agent": "user_agent",
                 "user_id": "user_id",
                 "impersonated_by": "impersonated_by",
-                "active_role": "active_role"
+                "active_role": "active_role",
+                "sign_in_provider": "sign_in_provider",
+                "sign_in_sid": "sign_in_sid",
+                "device_name": "device_name"
               },
               "indexes": {
-                "session_user_id_idx": "session_user_id_idx"
+                "session_user_id_idx": "session_user_id_idx",
+                "session_sign_in_sid_idx": "session_sign_in_sid_idx"
               }
             },
             "account": {
@@ -112,13 +116,28 @@
               },
               "indexes": {}
             },
-            "auth_migrations": {
-              "name": "auth_migrations",
+            "token_revocation": {
+              "name": "token_revocation",
               "scope": "global",
               "columns": {
-                "version": "version",
-                "name": "name",
-                "applied_at": "applied_at"
+                "user_id": "user_id",
+                "session_id": "session_id",
+                "organization_id": "organization_id",
+                "revoked_at": "revoked_at",
+                "rev": "rev",
+                "visible_since": "visible_since",
+                "transaction_id": "transaction_id"
+              },
+              "indexes": {
+                "token_revocation_visible_since_idx": "token_revocation_visible_since_idx",
+                "token_revocation_transaction_id_idx": "token_revocation_transaction_id_idx"
+              }
+            },
+            "token_revision": {
+              "name": "token_revision",
+              "scope": "global",
+              "columns": {
+                "rev": "rev"
               },
               "indexes": {}
             },
@@ -230,7 +249,7 @@
           }
         },
         "mcp": {
-          "lastStep": 1,
+          "lastStep": 2,
           "tables": {
             "oauth_client": {
               "name": "oauth_client",
@@ -393,15 +412,92 @@
                 "expires_at": "expires_at"
               },
               "indexes": {}
+            },
+            "session_audience": {
+              "name": "session_audience",
+              "scope": "global",
+              "columns": {
+                "session_id": "session_id",
+                "audience": "audience",
+                "subject": "subject",
+                "created_at": "created_at"
+              },
+              "indexes": {
+                "session_audience_session_id_audience_uidx": "session_audience_session_id_audience_uidx"
+              }
             }
           }
         }
+      }
+    },
+    "modules": {
+      "limits": {
+        "lastStep": 2,
+        "replaceables": {}
       }
     }
   },
   "decisions": {
     "modules": {
       "kept": [
+        {
+          "module": "mail_senders",
+          "step": 2,
+          "tables": {
+            "mail_sender": {
+              "name": "mail_sender",
+              "scope": "global",
+              "columns": {
+                "user_id": "user_id",
+                "address": "address",
+                "name": "name",
+                "shared": "shared",
+                "shared_at": "shared_at",
+                "signature": "signature",
+                "is_default": "is_default",
+                "created_at": "created_at",
+                "connection_id": "connection_id",
+                "address_key": "address_key",
+                "typed_at": "typed_at",
+                "listed_at": "listed_at",
+                "provider_state": "provider_state",
+                "provider_state_read_at": "provider_state_read_at",
+                "removed_at": "removed_at"
+              },
+              "indexes": {
+                "mail_sender_default_idx": "mail_sender_default_idx",
+                "mail_sender_shared_idx": "mail_sender_shared_idx",
+                "mail_sender_connection_address_uidx": "mail_sender_connection_address_uidx",
+                "mail_sender_user_address_idx": "mail_sender_user_address_idx",
+                "mail_sender_shared_at_idx": "mail_sender_shared_at_idx"
+              }
+            },
+            "mail_sender_verification": {
+              "name": "mail_sender_verification",
+              "scope": "global",
+              "columns": {
+                "sender_id": "sender_id",
+                "verifier": "verifier",
+                "state": "state",
+                "secret_hash": "secret_hash",
+                "created_at": "created_at",
+                "expires_at": "expires_at",
+                "next_check_at": "next_check_at",
+                "settled_at": "settled_at",
+                "valid_until": "valid_until",
+                "error_code": "error_code",
+                "error": "error"
+              },
+              "indexes": {
+                "mail_sender_verification_pending_uidx": "mail_sender_verification_pending_uidx",
+                "mail_sender_verification_secret_uidx": "mail_sender_verification_secret_uidx",
+                "mail_sender_verification_due_idx": "mail_sender_verification_due_idx",
+                "mail_sender_verification_expiry_idx": "mail_sender_verification_expiry_idx",
+                "mail_sender_verification_sender_idx": "mail_sender_verification_sender_idx"
+              }
+            }
+          }
+        },
         {
           "module": "organizations",
           "step": 2,
@@ -478,64 +574,6 @@
           }
         },
         {
-          "module": "mail_senders",
-          "step": 2,
-          "tables": {
-            "mail_sender": {
-              "name": "mail_sender",
-              "scope": "global",
-              "columns": {
-                "user_id": "user_id",
-                "address": "address",
-                "name": "name",
-                "shared": "shared",
-                "shared_at": "shared_at",
-                "signature": "signature",
-                "is_default": "is_default",
-                "created_at": "created_at",
-                "connection_id": "connection_id",
-                "address_key": "address_key",
-                "typed_at": "typed_at",
-                "listed_at": "listed_at",
-                "provider_state": "provider_state",
-                "provider_state_read_at": "provider_state_read_at",
-                "removed_at": "removed_at"
-              },
-              "indexes": {
-                "mail_sender_default_idx": "mail_sender_default_idx",
-                "mail_sender_shared_idx": "mail_sender_shared_idx",
-                "mail_sender_connection_address_uidx": "mail_sender_connection_address_uidx",
-                "mail_sender_user_address_idx": "mail_sender_user_address_idx",
-                "mail_sender_shared_at_idx": "mail_sender_shared_at_idx"
-              }
-            },
-            "mail_sender_verification": {
-              "name": "mail_sender_verification",
-              "scope": "global",
-              "columns": {
-                "sender_id": "sender_id",
-                "verifier": "verifier",
-                "state": "state",
-                "secret_hash": "secret_hash",
-                "created_at": "created_at",
-                "expires_at": "expires_at",
-                "next_check_at": "next_check_at",
-                "settled_at": "settled_at",
-                "valid_until": "valid_until",
-                "error_code": "error_code",
-                "error": "error"
-              },
-              "indexes": {
-                "mail_sender_verification_pending_uidx": "mail_sender_verification_pending_uidx",
-                "mail_sender_verification_secret_uidx": "mail_sender_verification_secret_uidx",
-                "mail_sender_verification_due_idx": "mail_sender_verification_due_idx",
-                "mail_sender_verification_expiry_idx": "mail_sender_verification_expiry_idx",
-                "mail_sender_verification_sender_idx": "mail_sender_verification_sender_idx"
-              }
-            }
-          }
-        },
-        {
           "module": "platform_devices",
           "step": 1,
           "tables": {
@@ -571,7 +609,11 @@
     },
     "organizations": {
       "everOn": true,
-      "defaultOrganization": null
+      "defaultOrganization": {
+        "id": "1",
+        "name": "Main",
+        "slug": "main"
+      }
     }
   },
   "physical": {
@@ -595,11 +637,6 @@
       "auth.account_provider_id_account_id_uidx",
       "auth.account_provider_id_single_subject_user_id_uidx",
       "auth.account_user_id_idx",
-      "auth.auth_migrations",
-      "auth.auth_migrations.applied_at",
-      "auth.auth_migrations.id",
-      "auth.auth_migrations.name",
-      "auth.auth_migrations.version",
       "auth.auth_steps",
       "auth.auth_steps.applied_at",
       "auth.auth_steps.id",
@@ -755,14 +792,25 @@
       "auth.session",
       "auth.session.active_role",
       "auth.session.created_at",
+      "auth.session.device_name",
       "auth.session.expires_at",
       "auth.session.id",
       "auth.session.impersonated_by",
       "auth.session.ip_address",
+      "auth.session.sign_in_provider",
+      "auth.session.sign_in_sid",
       "auth.session.token",
       "auth.session.updated_at",
       "auth.session.user_agent",
       "auth.session.user_id",
+      "auth.session_audience",
+      "auth.session_audience.audience",
+      "auth.session_audience.created_at",
+      "auth.session_audience.id",
+      "auth.session_audience.session_id",
+      "auth.session_audience.subject",
+      "auth.session_audience_session_id_audience_uidx",
+      "auth.session_sign_in_sid_idx",
       "auth.session_user_id_idx",
       "auth.sign_in_policy",
       "auth.sign_in_policy.created_at",
@@ -789,6 +837,20 @@
       "auth.staff_sign_in.user_id",
       "auth.staff_sign_in_session_id_idx",
       "auth.staff_sign_in_started_at_idx",
+      "auth.token_revision",
+      "auth.token_revision.id",
+      "auth.token_revision.rev",
+      "auth.token_revocation",
+      "auth.token_revocation.id",
+      "auth.token_revocation.organization_id",
+      "auth.token_revocation.rev",
+      "auth.token_revocation.revoked_at",
+      "auth.token_revocation.session_id",
+      "auth.token_revocation.transaction_id",
+      "auth.token_revocation.user_id",
+      "auth.token_revocation.visible_since",
+      "auth.token_revocation_transaction_id_idx",
+      "auth.token_revocation_visible_since_idx",
       "auth.two_factor",
       "auth.two_factor.backup_codes",
       "auth.two_factor.failed_verification_count",
