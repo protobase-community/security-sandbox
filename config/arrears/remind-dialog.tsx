@@ -5,6 +5,6 @@ import { Dialog, Input, dialog } from '@protobase/layout'
 export const remindDialog = dialog(
   'remind',
   <Dialog title="Send reminder">
-    <Input name="note" label="Note" help="Added to the mail under what is outstanding." />
+    <Input name="note" label="Note" type="multiline" help="Added to the mail under what is outstanding." />
   </Dialog>,
 )
