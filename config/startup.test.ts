@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadProjectAuth } from '@protobase/cli/auth'
 import { configExports, createAdmin } from '@protobase/server'
 import { createDb } from '../db/kysely'
+import reminderMail from '../functions/reminder-mail'
 import * as config from './index'
 import { roles } from './roles'
 
@@ -23,15 +24,17 @@ describe('the app', () => {
 
   it('passes the startup checks with its own auth', async () => {
     const auth = await loadProjectAuth(process.cwd())
-    const { resources, views, pages, userMenu, bottomBars, subscriptions } = configExports(config)
+    const { resources, views, pages, dialogs, userMenu, bottomBars, subscriptions } = configExports(config)
     expect(() =>
       createAdmin({
         resources,
         views,
         pages,
+        dialogs,
         ...(userMenu && { userMenu }),
         bottomBars,
         subscriptions,
+        functions: { 'reminder-mail': reminderMail },
         // A pool connects on its first query, which building the API never makes.
         db: createDb(1),
         // With MCP on, the authenticator also verifies the MCP endpoint's tokens (`forAudience`).
